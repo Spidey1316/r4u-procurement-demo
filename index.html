@@ -60,7 +60,7 @@ select{font:inherit;color:var(--ink)}select:focus-visible{outline:3px solid #477
   <section class="card matrix-card" aria-labelledby="matrix-heading"><div class="card-head"><div><h2 id="matrix-heading">All equipment across all locations</h2><p class="section-subtitle">Seven equipment types · Locations 1, 2 and 3</p></div><div class="matrix-legend" aria-label="Stock status legend"><span><i class="legend-square zero" aria-hidden="true"></i>Out of stock</span><span><i class="legend-square low" aria-hidden="true"></i>Low stock</span><span><i class="legend-square" aria-hidden="true"></i>Sufficient</span></div></div><p class="matrix-intro">Each cell shows <strong>stock on hand / reorder level</strong> and the purchase-order status. Select a cell to open that product and location.</p><div class="matrix-wrap"><table class="ministry-matrix"><caption>Inventory and purchase-order status for all seven equipment types across three locations</caption><thead><tr><th scope="col">Equipment type</th><th scope="col">Location 1</th><th scope="col">Location 2</th><th scope="col">Location 3</th></tr></thead><tbody id="ministry-matrix-body"></tbody></table></div><p class="matrix-footnote">Synthetic operating data. A stock position is one product at one location. The overview always covers all 21 positions, regardless of the product selected in the detailed view.</p></section>
   <div class="ministry-queues">
     <section class="card" aria-labelledby="alerts-heading"><div class="card-head"><h2 id="alerts-heading">Low-stock alerts</h2><span class="badge badge-low" id="alert-count">14 alerts</span></div><div class="queue-body"><p class="queue-intro">Zero-stock positions appear first, then positions with the lowest stock relative to their reorder level. Review an alert to open the purchasing workflow.</p><ul class="ministry-list" id="ministry-alert-list"></ul><p class="empty-queue" id="no-alerts" hidden>All product/location positions are at or above their reorder levels.</p></div></section>
-    <section class="card" aria-labelledby="pending-heading"><div class="card-head"><h2 id="pending-heading">Pending purchase orders</h2><span class="badge badge-neutral" id="pending-count">0 open</span></div><div class="queue-body"><p class="queue-intro">Orders awaiting approval or receipt across all equipment types and locations. Received orders leave this queue.</p><ul class="ministry-list" id="ministry-order-list"></ul><p class="empty-queue" id="no-pending-orders">No purchase orders are pending. Create an order in Product &amp; location, or load fictional sample orders below.</p><div class="sample-order-control"><button class="reset" type="button" id="load-sample-orders">Load sample orders</button><p>Adds two awaiting approval and one approved example where no order exists. Existing orders are preserved.</p></div></div></section>
+    <section class="card" aria-labelledby="pending-heading"><div class="card-head"><h2 id="pending-heading">Pending purchase orders</h2><span class="badge badge-neutral" id="pending-count">3 open</span></div><div class="queue-body"><p class="queue-intro">Orders awaiting approval or receipt across all equipment types and locations. Received orders leave this queue.</p><ul class="ministry-list" id="ministry-order-list"></ul><p class="empty-queue" id="no-pending-orders">No purchase orders are pending. Create another order in Product &amp; location, or use Reset Demo to restore the starting scenario.</p><div class="sample-order-control"><p>Three fictional example orders are included automatically at the start. Your progress is saved on this device. Reset Demo restores the starting scenario.</p></div></div></section>
   </div>
 </section>
 
@@ -96,9 +96,9 @@ select{font:inherit;color:var(--ink)}select:focus-visible{outline:3px solid #477
 <section class="card" id="case-reference" aria-labelledby="reference-heading"><div class="card-head"><h2 id="reference-heading">Case reference · Exhibit 2</h2><span class="badge badge-neutral">Illustrative · Read only</span></div><div class="reference-body"><p class="reference-product" id="reference-product">Basic manual wheelchair</p><dl class="reference-grid"><div><dt>National annual volume</dt><dd id="ref-volume">18,000 units / year</dd></div><div><dt>Reimbursement ceiling / unit</dt><dd id="ref-ceiling">UAH 22,000</dd></div><div><dt>Estimated provision cost / unit</dt><dd id="ref-cost">UAH 20,500</dd></div><div><dt>Import exposure</dt><dd id="ref-imports">55%</dd></div><div><dt>Qualified suppliers</dt><dd id="ref-suppliers">24</dd></div><div><dt>Customization</dt><dd id="ref-customization">Low</dd></div><div><dt>User / safety risk</dt><dd id="ref-risk">Medium</dd></div></dl><p class="reference-note">Source: supplied case handoff, Exhibit 2 (illustrative data). Provision cost includes more than equipment and is not a purchase-order price. A reimbursement ceiling is not an actual payment. Government budget: not supplied.</p></div></section>
 </div>
 <details class="card model-section" id="purchasing-model"><summary>Purchasing model and demonstration assumptions</summary><div class="model-content"><div><h3>National visibility, appropriate purchasing ownership</h3><p>The ministry oversees the proposed model. Standardized products use national pooled purchasing. Regional teams negotiate and purchase configurable and customized products.</p><ul><li><strong>National:</strong> basic manual wheelchairs, pressure-relief cushions, transfer/bathing aids.</li><li><strong>Regional:</strong> complex rehabilitation wheelchairs, lower-limb prosthetic systems, upper-limb myoelectric systems, modular orthoses.</li><li><strong>Provider-led exceptions:</strong> clinical suitability, compatibility, urgency, or access needs, with regional oversight, across all categories.</li></ul></div><div><h3>How to interpret the numbers</h3><p>All stock, reorder levels, suppliers, orders, and location demand are fictional. Location 1, 2, and 3 are generic demonstration locations.</p><p>Synthetic annual demand is rounded from 1.2%, 0.8%, and 0.4% of each category's illustrative national annual volume, respectively. These are arbitrary sample sizes for the demo, not regional demand estimates or a proposed allocation.</p><p>Receiving supply changes inventory only. It does not complete referrals, configuration, fitting, training, or usable-device handover. No clinical mobility classification has been assumed.</p></div></div></details>
-</section><footer><p>Case competition prototype · Synthetic operating data is separate from read-only case reference figures. Progress stays in this browser on this device. Other visitors have independent demos. This is a simulated ministry view with no live government integration.</p><span class="version">R4U dashboard · v2.1</span></footer>
+</section><footer><p>Case competition prototype · Synthetic operating data is separate from read-only case reference figures. Progress stays in this browser on this device. Other visitors have independent demos. This is a simulated ministry view with no live government integration.</p><span class="version">R4U dashboard · v2.2</span></footer>
 </main></div></div>
-<dialog id="reset-dialog" aria-labelledby="reset-heading" aria-describedby="reset-description"><h2 id="reset-heading">Reset the whole dashboard?</h2><p id="reset-description">This restores the synthetic starting inventory and clears purchase orders for all seven equipment types across Locations 1, 2, and 3 in this browser. Case reference data and other browser data are unaffected.</p><div class="dialog-actions"><button class="reset" id="cancel-reset" type="button" autofocus>Keep progress</button><button class="reset-confirm" id="confirm-reset" type="button">Reset Demo</button></div></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-heading" aria-describedby="reset-description"><h2 id="reset-heading">Reset the whole dashboard?</h2><p id="reset-description">This restores the starting inventory and three fictional example orders across Locations 1, 2, and 3. Your demonstration changes will be cleared. Case reference data and other browser data are unaffected.</p><div class="dialog-actions"><button class="reset" id="cancel-reset" type="button" autofocus>Keep progress</button><button class="reset-confirm" id="confirm-reset" type="button">Reset Demo</button></div></dialog>
 <noscript><p style="padding:20px">Enable JavaScript to use this interactive dashboard.</p></noscript>
 
 <script>
@@ -128,7 +128,12 @@ select{font:inherit;color:var(--ink)}select:focus-visible{outline:3px solid #477
   const money=n=>'UAH '+fmt(n), keyFor=(p,l)=>p+':'+l;
   const productFor=id=>PRODUCTS.find(p=>p.id===id), locationFor=id=>LOCATIONS.find(l=>l.id===id);
   const defaultSelection=()=>({productId:'BWC',locationId:'1'});
-  const fresh=()=>({version:2,startedAt:now(),selection:defaultSelection(),view:'overall',orders:{}});
+  const SAMPLE_ORDERS=[{productId:'CRW',locationId:'1',quantity:3,status:'PENDING'},{productId:'PRC',locationId:'2',quantity:20,status:'PENDING'},{productId:'LLP',locationId:'3',quantity:4,status:'APPROVED'}];
+  function addSampleOrders(s) {
+    SAMPLE_ORDERS.forEach(sample=>{const key=keyFor(sample.productId,sample.locationId);if(s.orders[key])return;const timestamp=now();s.orders[key]={...sample,id:'PO-'+sample.productId+'-L'+sample.locationId+'-001',createdAt:timestamp,approvedAt:sample.status==='APPROVED'?timestamp:null,receivedAt:null};});
+    s.samplesInitialized=true;return s;
+  }
+  const fresh=()=>addSampleOrders({version:2,startedAt:now(),selection:defaultSelection(),view:'overall',orders:{}});
   let memoryState=fresh(), storageAvailable=true, recoveryMessage='', busy=false, selection=defaultSelection(), currentView='overall';
   const isDate=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
   function validOrder(o,pid,lid) {
@@ -157,7 +162,7 @@ select{font:inherit;color:var(--ink)}select:focus-visible{outline:3px solid #477
     if(!storageAvailable)return memoryState;
     let raw;try{raw=localStorage.getItem(KEY);}catch(_){storageAvailable=false;return memoryState;}
     if(raw===null){const s=migrateLegacy();save(s);return s;}
-    try{const s=JSON.parse(raw);if(!valid(s))throw Error('invalid');memoryState=s;return s;}
+    try{const s=JSON.parse(raw);if(!valid(s))throw Error('invalid');if(s.samplesInitialized!==true){addSampleOrders(s);save(s);}memoryState=s;return s;}
     catch(_){recoveryMessage='Saved dashboard data could not be read. A fresh demonstration has been restored.';const s=fresh();save(s);return s;}
   }
   const stockFor=(s,p,l)=>p.stock[Number(l.id)-1]+(s.orders[keyFor(p.id,l.id)]?.status==='RECEIVED'?s.orders[keyFor(p.id,l.id)].quantity:0);
@@ -172,12 +177,6 @@ select{font:inherit;color:var(--ink)}select:focus-visible{outline:3px solid #477
     byId(workflow?'workflow':'detail-view').scrollIntoView({block:'start',behavior:'smooth'});
     if(workflow){const order=memoryState.orders[keyFor(pid,lid)];byId(!order?'create-order':order.status==='PENDING'?'approve-order':order.status==='APPROVED'?'receive-order':'product-select').focus({preventScroll:true});}
     else byId('product-select').focus({preventScroll:true});
-  }
-  const SAMPLE_ORDERS=[{productId:'CRW',locationId:'1',quantity:3,status:'PENDING'},{productId:'PRC',locationId:'2',quantity:20,status:'PENDING'},{productId:'LLP',locationId:'3',quantity:4,status:'APPROVED'}];
-  function loadSamples() {
-    const s=load();
-    SAMPLE_ORDERS.forEach(sample=>{const key=keyFor(sample.productId,sample.locationId);if(s.orders[key])return;const timestamp=now();s.orders[key]={...sample,id:'PO-'+sample.productId+'-L'+sample.locationId+'-001',createdAt:timestamp,approvedAt:sample.status==='APPROVED'?timestamp:null,receivedAt:null};});
-    save(s);render(s);
   }
   function renderOverall(s) {
     const alerts=[],pending=Object.values(s.orders).filter(o=>o.status!=='RECEIVED');let stockouts=0;
@@ -207,7 +206,6 @@ select{font:inherit;color:var(--ink)}select:focus-visible{outline:3px solid #477
       copy.innerHTML='<strong>'+p.name+'</strong><span>'+l.name+' · '+fmt(o.quantity)+' '+(o.quantity===1?'unit':'units')+' · '+p.route+' buyer</span><span class="pending-state '+(o.status==='PENDING'?'awaiting':'approved')+'">'+(o.status==='PENDING'?'Awaiting approval':'Approved · awaiting receipt')+'</span><span class="pending-order-id">'+o.id+'</span>';
       button.type='button';button.className='review-button';button.textContent='Review order';button.setAttribute('aria-label','Review '+o.id);button.addEventListener('click',()=>openDetail(o.productId,o.locationId,true));li.append(copy,button);return li;
     });byId('ministry-order-list').replaceChildren(...orderRows);byId('no-pending-orders').hidden=pending.length!==0;
-    const samplesAvailable=SAMPLE_ORDERS.some(o=>!s.orders[keyFor(o.productId,o.locationId)]);byId('load-sample-orders').disabled=!samplesAvailable;byId('load-sample-orders').textContent=samplesAvailable?'Load sample orders':'Sample orders loaded';
   }
   function eventRow(title,detail,timestamp,complete) {
     const li=document.createElement('li'),icon=document.createElement('span'),text=document.createElement('div'),heading=document.createElement('div'),description=document.createElement('div'),date=document.createElement('time');
@@ -282,14 +280,14 @@ select{font:inherit;color:var(--ink)}select:focus-visible{outline:3px solid #477
   }
   byId('product-select').replaceChildren(...PRODUCTS.map(p=>{const option=document.createElement('option');option.value=p.id;option.textContent=p.name;return option;}));
   byId('product-select').addEventListener('change',event=>selectView(event.target.value,selection.locationId));
-  byId('view-overall').addEventListener('click',()=>showView('overall'));byId('view-detail').addEventListener('click',()=>showView('detail'));byId('load-sample-orders').addEventListener('click',loadSamples);
+  byId('view-overall').addEventListener('click',()=>showView('overall'));byId('view-detail').addEventListener('click',()=>showView('detail'));
   byId('nav-overall').addEventListener('click',()=>showView('overall'));byId('nav-detail').addEventListener('click',()=>showView('detail'));byId('nav-reference').addEventListener('click',()=>showView('detail'));
   LOCATIONS.forEach(l=>byId('location-'+l.id).addEventListener('click',()=>selectView(selection.productId,l.id)));
   byId('purchase-form').addEventListener('submit',event=>{event.preventDefault();transition('create');});byId('approve-order').addEventListener('click',()=>transition('approve'));byId('receive-order').addEventListener('click',()=>transition('receive'));byId('quantity').addEventListener('input',clearError);
   byId('reset-demo').addEventListener('click',()=>byId('reset-dialog').showModal());byId('cancel-reset').addEventListener('click',()=>byId('reset-dialog').close());
   byId('confirm-reset').addEventListener('click',()=>{recoveryMessage='';selection=defaultSelection();currentView='overall';const s=fresh();save(s);clearError();byId('quantity').value=12;render(s);byId('reset-dialog').close();byId('view-overall').focus({preventScroll:true});});
   window.addEventListener('storage',event=>{if(event.key===KEY||event.key===null){clearError();render(load());}});
-  const initial=load();selection={...initial.selection};currentView=initial.view||'overall';render(initial);
+  const initial=load();selection={...initial.selection};currentView='overall';initial.view='overall';save(initial);render(initial);
 })();
 
 </script>
