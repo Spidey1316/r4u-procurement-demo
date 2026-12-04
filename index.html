@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#132b43">
-<meta name="description" content="A fictional procurement workflow: identify low stock, create a purchase order, approve it, and receive inventory.">
-<title>R4U | Procurement workspace</title>
+<meta name="description" content="A fictional ministry procurement dashboard for seven equipment types across three locations.">
+<title>R4U | Ministry supply dashboard</title>
 <style>
 :root{color-scheme:light;--navy:#132b43;--ink:#172d42;--muted:#56677a;--line:#dce4ec;--bg:#f3f6fa;--green:#226548;--lime:#d9ef8b;--amber:#8b4c0b}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button,summary{cursor:pointer}button:disabled{cursor:default}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #477ce6;outline-offset:4px}[hidden]{display:none!important}.skip{position:absolute;left:16px;top:-100px;z-index:10;background:white;padding:12px}.skip:focus{top:10px}.shell{min-height:100vh;display:grid;grid-template-columns:210px minmax(0,1fr)}
@@ -21,183 +21,207 @@ dialog{border:0;background:#fff;border-radius:16px;padding:26px;max-width:420px;
 @media(max-width:800px){.shell{display:block}.sidebar{padding:15px 20px;flex-direction:row;align-items:center;justify-content:space-between;gap:15px}.sidebar-label,.sidebar-note,.brand small{display:none}.brand-mark{width:33px;height:33px;border-radius:9px;font-size:.9rem}.brand-name{font-size:1.15rem}.sidebar nav{display:flex;gap:5px}.nav a{padding:9px 11px;font-size:.8rem}.nav svg{display:none}.topbar{padding:13px 20px}main{padding:23px 20px}.page-head .badge{font-size:.7rem;max-width:130px}.metrics{gap:10px}.metric{padding:13px}.metric-label,.metric-foot{font-size:.75rem}.metric-value{font-size:1.5rem}.metric-route{font-size:1.1rem}.primary-grid{grid-template-columns:minmax(235px,.8fr) minmax(0,1.2fr);gap:14px}.order-info{grid-template-columns:1fr}.quantity-row{align-items:flex-start}.quantity-input{gap:5px}.quantity-input input{width:70px}.quantity-input span{display:none}.secondary-grid{gap:14px}.activity-list{padding:4px 17px}.activity-list li{grid-template-columns:23px 1fr}.event-time{grid-column:2;padding-top:0;margin-top:-9px}.model-body{padding:17px}}
 @media(max-width:600px){.sidebar{padding:14px 17px}.brand-name{font-size:1.1rem}.nav a{padding:9px;font-size:.8rem;min-height:44px}.topbar{padding:12px 17px}.breadcrumb{font-size:.75rem}.separator{margin:0 5px}.reset{font-size:.8rem;padding:8px 11px}main{padding:22px 16px}.page-head{display:block}.page-head .badge{max-width:none;margin-top:13px;font-size:.8rem}.subtitle{font-size:.875rem}h1{font-size:1.85rem}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:18px}.metric{padding:14px 16px}.metric-value{font-size:1.8rem}.metric-route{font-size:1.3rem}.primary-grid,.secondary-grid{grid-template-columns:1fr;gap:16px}.product-visual{height:106px}.product-visual svg{height:98px}.inventory-number strong{font-size:2.7rem}.item-body,.order-body{padding:20px}.item-facts{font-size:.8rem}.card-head{padding:18px 20px}.progress{gap:8px}.step{font-size:.8rem;gap:8px}.order-info{grid-template-columns:1fr 1fr;gap:14px}.quantity-input input{width:84px}.quantity-input span{display:block}.actions{grid-template-columns:1fr}.action{min-height:49px;font-size:.9rem}.secondary-grid{margin-top:16px}.event-time{grid-column:auto;padding-top:3px;margin-top:0}.activity-list li{grid-template-columns:23px 1fr auto}.model-body{padding:18px 20px}footer{display:block;line-height:1.65}.version{display:block;margin-top:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stock-fill,.action{transition:none}}
+
+select{font:inherit;color:var(--ink)}select:focus-visible{outline:3px solid #477ce6;outline-offset:3px}
+.page-head{margin-bottom:18px}.page-head h1{font-size:clamp(1.7rem,3vw,2.1rem)}.overview-chips{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0 21px}.overview-chip{font-size:.875rem;padding:6px 11px;background:#e8eef5;border:1px solid #d7e2ec;border-radius:7px;color:#425c73}.overview-chip strong{font-weight:750;color:var(--ink)}
+.scope-panel{background:white;border:1px solid var(--line);border-radius:15px;padding:21px 22px;margin-bottom:18px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 27px}.control-label{display:block;font-size:.875rem;font-weight:650;margin-bottom:9px}.product-control{min-width:0}.product-select{display:block;width:100%;min-width:0;max-width:100%;min-height:49px;border:1px solid #bdccd9;border-radius:8px;background-color:#fff;padding:10px 38px 10px 13px;font-size:1rem;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2356677a' stroke-width='1.8'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:16px;background-position:right 13px center}.location-tabs{display:flex;gap:7px}.location-tabs button{flex:1;min-width:0;min-height:49px;padding:9px 7px;background:white;border:1px solid #bdccd9;color:var(--muted);border-radius:8px;font-size:.875rem;font-weight:650}.location-tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:white}.selection-summary{grid-column:1/-1;border-top:1px solid var(--line);padding-top:15px;display:flex;justify-content:space-between;align-items:center;gap:15px}.selection-summary strong{font-size:.95rem}.selection-summary p{font-size:.8rem;color:var(--muted);margin:5px 0 0}.metric-label{font-size:.875rem}.action{font-size:.875rem}.locations-section{margin:0 0 22px}.section-subtitle{font-size:.8rem;color:var(--muted);margin:4px 0 0}.location-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:18px 20px}.location-card{display:block;text-align:left;min-width:0;border:1px solid #dae3eb;border-radius:11px;background:#fff;padding:17px;color:var(--ink)}.location-card:hover{background:#f7fafc}.location-card.selected{border:2px solid #4e6c85;padding:16px;background:#f4f8fc;box-shadow:0 0 0 2px #e5edf5}.location-card-head{display:flex;justify-content:space-between;align-items:center;gap:6px}.location-card-head strong{font-size:.95rem}.location-card-head .badge{font-size:.75rem;padding:4px 7px}.location-card-number{display:block;font-size:1.8rem;font-weight:750;letter-spacing:-.04em;margin-top:13px}.location-card-number small{font-size:.8rem;color:var(--muted);font-weight:400;letter-spacing:0}.location-bar{display:block;height:5px;border-radius:5px;background:#e3eaf1;margin:10px 0 12px;overflow:hidden}.location-bar>span{display:block;height:100%;border-radius:5px}.location-card-facts{display:flex;gap:12px;justify-content:space-between;font-size:.75rem;color:var(--muted)}.location-card-facts strong{color:var(--ink);display:block;font-size:.875rem;font-weight:650;margin-top:2px}.location-card-status{display:block;font-size:.75rem;color:#4f6478;margin-top:12px;border-top:1px solid #dfe7ef;padding-top:9px}.section-caption{margin:0;padding:0 20px 17px;color:var(--muted);font-size:.75rem}.order-card-head{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.product-visual svg{fill:none;stroke:#4e6c85;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.product-visual .tag{font-size:.7rem}.reference-body{padding:20px 22px}.reference-product{font-size:.95rem;font-weight:650;margin:0 0 17px}.reference-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px 20px;margin:0}.reference-grid dt{font-size:.8rem;color:var(--muted);margin-bottom:5px}.reference-grid dd{font-size:.95rem;font-weight:650;margin:0}.reference-note{font-size:.8rem;color:var(--muted);padding:13px;background:#f3f6fa;border-radius:8px;margin:18px 0 0}.model-section{margin-top:20px}.model-section>summary{padding:18px 22px;font-size:.95rem;font-weight:650;min-height:55px}.model-content{padding:0 22px 19px;display:grid;grid-template-columns:1fr 1fr;gap:24px}.model-content p{font-size:.875rem;color:var(--muted)}.model-content ul{font-size:.875rem;color:var(--muted);padding-left:20px}.model-content li{margin:7px 0}.model-content h3{font-size:.95rem}.location-card:focus-visible{outline-offset:2px}.sidebar .brand small{font-size:.75rem}.sidebar-note p{font-size:.8rem}
+@media(max-width:1100px){.scope-panel{gap:18px}.location-card{padding:13px}.location-card.selected{padding:12px}.location-card-head{flex-wrap:wrap}.location-card-facts{gap:8px}.metric-label{font-size:.875rem}}
+@media(max-width:800px){.sidebar .nav{flex-wrap:wrap;justify-content:flex-end}.nav a{font-size:.8rem;padding:8px 9px}.scope-panel{padding:18px;grid-template-columns:1fr 1fr;gap:17px}.location-cards{padding:15px;gap:10px}.location-card-number small{display:block}.location-card-facts{flex-direction:column;gap:8px}.selection-summary{align-items:flex-start}.selection-summary .badge{font-size:.75rem}.metric-label{font-size:.875rem}.primary-grid{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr)}}
+@media(max-width:600px){.sidebar{gap:10px}.brand-name{display:none}.nav a{font-size:.75rem;padding:8px;min-height:44px}.sidebar .nav{gap:0}.scope-panel{grid-template-columns:1fr;padding:17px;gap:17px}.selection-summary{display:block}.selection-summary .badge{margin-top:10px}.location-cards{grid-template-columns:1fr;padding:15px;gap:10px}.location-card{padding:13px 15px}.location-card.selected{padding:12px 14px}.location-card-head{flex-wrap:nowrap}.location-card-number{font-size:1.55rem;margin-top:8px}.location-card-number small{display:inline}.location-bar{margin:7px 0 9px}.location-card-facts{flex-direction:row;gap:12px}.location-card-facts strong{display:inline;margin-left:5px}.location-card-status{margin-top:9px;padding-top:7px}.location-card-head strong{font-size:.9rem}.location-card-head .badge{font-size:.75rem}.overview-chips{gap:6px;margin:15px 0 18px}.overview-chip{font-size:.8rem;padding:5px 8px}.primary-grid{grid-template-columns:1fr}.reference-body{padding:18px 20px}.reference-grid{gap:17px 14px}.reference-grid dt{font-size:.8rem}.reference-grid dd{font-size:.875rem}.model-content{grid-template-columns:1fr;gap:10px}.card-head{align-items:flex-start}.card-head .micro{max-width:125px;text-align:right}.page-head .badge{font-size:.8rem}.product-select{font-size:.95rem}.eyebrow{font-size:.7rem}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="shell">
 <aside class="sidebar" aria-label="Workspace navigation">
-  <a class="brand" href="#main" aria-label="R4U procurement home"><span class="brand-mark">R4U</span><span><span class="brand-name">R4U</span><small>Procurement workspace</small></span></a>
-  <div><p class="sidebar-label">Workspace</p><nav class="nav"><a href="#workflow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Procurement</a><a href="#purchasing-model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M2 21h20M8 10h2m4 0h2m-8 4h2m4 0h2m-5 7v-4h2v4"/></svg>Purchasing model</a></nav></div>
-  <div class="sidebar-note"><strong><span class="dot"></span>Interactive prototype</strong><p>One connected workflow.<br>Fictional records only.</p></div>
+  <a class="brand" href="#main" aria-label="R4U ministry dashboard home"><span class="brand-mark">R4U</span><span><span class="brand-name">R4U</span><small>Ministry dashboard</small></span></a>
+  <div><p class="sidebar-label">Ministry view</p><nav class="nav"><a href="#dashboard">Supply dashboard</a><a href="#workflow">Purchasing workflow</a><a href="#case-reference">Case reference</a></nav></div>
+  <div class="sidebar-note"><strong><span class="dot"></span>Simulated ministry view</strong><p>National visibility.<br>The appropriate buyer.<br>Fictional operating records.</p></div>
 </aside>
 <div class="workspace">
-<header class="topbar"><div class="breadcrumb">Workspace<span class="separator">/</span><strong>Procurement</strong></div><div class="top-actions"><span class="local-label" id="storage-label">Saved on this device</span><button class="reset" id="reset-demo" type="button">Reset Demo</button></div></header>
+<header class="topbar"><div class="breadcrumb">Ministry view<span class="separator">/</span><strong>Supply dashboard</strong></div><div class="top-actions"><span class="local-label" id="storage-label">Saved on this device</span><button class="reset" id="reset-demo" type="button">Reset Demo</button></div></header>
 <main id="main">
-<div class="page-head"><div><p class="eyebrow">Hybrid Procurement and Service Coordination Prototype</p><h1>Keep essential supply moving.</h1><p class="subtitle">Identify a shortage, approve a purchase, and bring inventory back into stock.</p></div><span class="badge badge-demo">Synthetic demonstration data</span></div>
+<div class="page-head" id="dashboard"><div><p class="eyebrow">Hybrid Procurement and Service Coordination Prototype</p><h1>Ministry supply dashboard</h1><p class="subtitle">Choose the equipment and location. Review supply, identify gaps, and follow the responsible buyer's order.</p></div><span class="badge badge-demo">Synthetic demonstration data</span></div>
+<div class="overview-chips" aria-label="Dashboard coverage"><span class="overview-chip"><strong>7</strong> equipment types</span><span class="overview-chip"><strong>3</strong> demo locations</span><span class="overview-chip"><strong id="low-positions">14</strong> stock positions below target</span><span class="overview-chip"><strong id="open-orders">0</strong> open orders</span></div>
 <div class="storage-alert" id="storage-alert" role="status" hidden></div>
-<section class="metrics" aria-label="Inventory overview">
-  <div class="metric"><span class="metric-label">Inventory on hand</span><div class="metric-value"><span id="metric-stock">3</span><small>units</small></div><div class="metric-foot warning" id="metric-stock-note">Below reorder level</div></div>
-  <div class="metric"><span class="metric-label">Reorder level</span><div class="metric-value">10<small>units</small></div><div class="metric-foot">Synthetic stock threshold</div></div>
-  <div class="metric"><span class="metric-label">Approved, awaiting receipt</span><div class="metric-value"><span id="metric-incoming">0</span><small>units</small></div><div class="metric-foot" id="metric-incoming-note">No approved purchase order</div></div>
-  <div class="metric"><span class="metric-label">Purchasing responsibility</span><div class="metric-value metric-route">National</div><div class="metric-foot">Standardized product route</div></div>
+<section class="scope-panel" aria-label="Dashboard filters">
+  <div class="product-control"><label class="control-label" for="product-select">Equipment type</label><select class="product-select" id="product-select" aria-describedby="selection-owner"></select></div>
+  <div><span class="control-label" id="location-label">Location</span><div class="location-tabs" role="group" aria-labelledby="location-label"><button id="location-1" type="button" aria-pressed="true">Location 1</button><button id="location-2" type="button" aria-pressed="false">Location 2</button><button id="location-3" type="button" aria-pressed="false">Location 3</button></div></div>
+  <div class="selection-summary"><div><strong id="selection-title">Basic manual wheelchair · Location 1</strong><p id="selection-owner">Purchasing owner: Demo national purchasing team. Ministry view provides oversight.</p></div><span class="badge badge-neutral" id="route-badge">National purchasing</span></div>
 </section>
+<section class="metrics" aria-label="Selected product and location metrics">
+  <div class="metric"><span class="metric-label">Inventory on hand</span><div class="metric-value"><span id="metric-stock">3</span><small>units</small></div><div class="metric-foot warning" id="metric-stock-note">7 units below reorder level</div></div>
+  <div class="metric"><span class="metric-label">Reorder level</span><div class="metric-value"><span id="metric-reorder">10</span><small>units</small></div><div class="metric-foot">Synthetic stock threshold</div></div>
+  <div class="metric"><span class="metric-label">Annual planning demand</span><div class="metric-value"><span id="metric-demand">216</span><small>units</small></div><div class="metric-foot">Fictional demand at this location</div></div>
+  <div class="metric"><span class="metric-label">Approved incoming</span><div class="metric-value"><span id="metric-incoming">0</span><small>units</small></div><div class="metric-foot" id="metric-incoming-note">No approved order</div></div>
+</section>
+<section class="card locations-section" aria-labelledby="locations-heading"><div class="card-head"><div><h2 id="locations-heading">Supply across locations</h2><p class="section-subtitle" id="location-product-label">Basic manual wheelchair</p></div><span class="micro">Select a location to inspect</span></div><div class="location-cards" id="location-cards"></div><p class="section-caption">Synthetic inventory and demand. These three demonstration locations do not represent the national network.</p></section>
 <div class="primary-grid" id="workflow">
-<section class="card" aria-labelledby="inventory-heading"><div class="card-head"><h2 id="inventory-heading">Inventory watch</h2><span class="badge badge-low" id="stock-badge">Low stock</span></div><div class="item-body">
-  <div class="product-visual"><span class="tag">STANDARDIZED PRODUCT</span><svg viewBox="0 0 220 155" fill="none" aria-hidden="true"><ellipse cx="114" cy="143" rx="84" ry="7" fill="#dce5ed"/><circle cx="85" cy="104" r="37" fill="#f8fafc" stroke="#5a738a" stroke-width="5"/><circle cx="85" cy="104" r="28" stroke="#b6c7d5" stroke-width="2"/><path d="M85 76v56M57 104h56M65 84l40 40m-40 0 40-40" stroke="#c2d0dd" stroke-width="1.5"/><circle cx="85" cy="104" r="6" fill="#5a738a"/><path d="m87 104 21-37h38l22 63h20M108 67l-3-43H87M142 67l-1-16h-27" stroke="#4f6b83" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="m108 67-3-39h31l8 39" fill="#233f57"/><path d="M108 67h37v15h-45" fill="#375b73"/><path d="M105 24H87" stroke="#a1b5c6" stroke-width="6" stroke-linecap="round"/><path d="m147 82 12 38h25" stroke="#8ca5b9" stroke-width="4" stroke-linecap="round"/><circle cx="170" cy="132" r="10" fill="#f8fafc" stroke="#5a738a" stroke-width="4"/><circle cx="170" cy="132" r="3" fill="#5a738a"/></svg></div>
-  <h3>Basic manual wheelchair</h3><p class="sku">BWC-001 · Standard demonstration model</p><div class="inventory-number"><strong id="stock-count">3</strong><span>units available</span></div><div class="stock-track" aria-hidden="true"><div class="stock-fill" id="stock-fill" style="width:30%"></div></div><div class="stock-caption"><span id="stock-caption">3 units · reorder level 10</span><span id="stock-percent">30%</span></div>
-  <dl class="item-facts"><div><dt>Location</dt><dd>Demo provider A · Kyiv</dd></div><div><dt>Default route</dt><dd>National pooled purchasing</dd></div><div><dt>Procurement owner</dt><dd>Simulated national buyer</dd></div></dl><p class="stock-callout" id="stock-callout">Stock is below the reorder level. Create a purchase order to replenish supply.</p>
+<section class="card" aria-labelledby="inventory-heading"><div class="card-head"><h2 id="inventory-heading">Selected inventory</h2><span class="badge badge-low" id="stock-badge">Low stock</span></div><div class="item-body">
+  <div class="product-visual"><span class="tag" id="product-type">STANDARDIZED PRODUCT</span><svg id="equipment-icon" viewBox="0 0 220 155" aria-hidden="true"></svg></div>
+  <h3 id="item-name">Basic manual wheelchair</h3><p class="sku" id="item-code">BWC-001 · Fictional demonstration supply unit</p><div class="inventory-number"><strong id="stock-count">3</strong><span>units available</span></div><div class="stock-track" aria-hidden="true"><div class="stock-fill" id="stock-fill" style="width:30%"></div></div><div class="stock-caption"><span id="stock-caption">3 units · reorder level 10</span><span id="stock-percent">30%</span></div>
+  <dl class="item-facts"><div><dt>Location</dt><dd id="item-location">Location 1</dd></div><div><dt>Default route</dt><dd id="item-route">National pooled purchasing</dd></div><div><dt>Procurement owner</dt><dd id="item-owner">Simulated national buyer</dd></div></dl><p class="stock-callout" id="stock-callout">Stock is below the reorder level.</p>
 </div></section>
-<section class="card" aria-labelledby="order-heading"><div class="card-head"><h2 id="order-heading">Purchase order</h2><span class="badge badge-neutral" id="order-badge">Not created</span></div><div class="order-body">
+<section class="card" aria-labelledby="order-heading"><div class="card-head"><div class="order-card-head"><h2 id="order-heading">Purchase order</h2><span class="micro" id="order-context">Location 1 · National buyer</span></div><span class="badge badge-neutral" id="order-badge">Not created</span></div><div class="order-body">
   <div class="progress" aria-label="Purchase order progress"><div class="step active" id="step-create" aria-current="step"><span class="step-num" id="step-create-num">1</span>Create order</div><div class="step" id="step-approve"><span class="step-num" id="step-approve-num">2</span>Approve</div><div class="step" id="step-receive"><span class="step-num" id="step-receive-num">3</span>Receive</div></div>
-  <div class="order-intro"><h3 id="stage-heading">Replenish essential inventory</h3><p id="stage-description">Start a national purchase order for this standardized product. Approval is required before receipt.</p></div>
-  <dl class="order-info"><div><dt>Purchase order ID</dt><dd id="order-id">Assigned on creation</dd></div><div><dt>Buying organization</dt><dd>Demo national purchasing team</dd></div><div><dt>Supplier</dt><dd>Demo supplier A (fictional)</dd></div><div><dt>Delivery point</dt><dd>Demo provider A · Kyiv</dd></div></dl>
-  <form id="purchase-form" novalidate><div class="quantity-row"><div class="quantity-label"><label for="quantity">Order quantity</label><p id="quantity-help">Recommended: 12 units. Whole units only.</p></div><div class="quantity-input"><input id="quantity" name="quantity" type="number" min="1" max="999" step="1" inputmode="numeric" value="12" aria-describedby="quantity-help quantity-error" required><span>units</span></div></div><p class="form-error" id="quantity-error" role="alert" hidden></p><div class="actions"><button class="action" id="create-order" type="submit">Create purchase order</button><button class="action" id="approve-order" type="button" disabled>Approve order</button><button class="action" id="receive-order" type="button" disabled>Receive order</button></div></form>
-  <p class="workflow-note">Simulated actions · Full receipt only · One order per demo reset</p>
-  <div class="notice" id="workflow-notice" role="status" aria-live="polite" aria-atomic="true"><span class="notice-symbol" id="notice-symbol" aria-hidden="true">i</span><div><strong id="notice-title">Ready to begin</strong><p id="notice-body">Creating and approving an order will not change stock. Inventory updates when you receive it.</p></div></div>
+  <div class="order-intro"><h3 id="stage-heading">Create a replenishment order</h3><p id="stage-description">Choose a product and location to begin.</p></div>
+  <dl class="order-info"><div><dt>Purchase order ID</dt><dd id="order-id">Assigned on creation</dd></div><div><dt>Buying organization</dt><dd id="order-owner">Demo national purchasing team</dd></div><div><dt>Supplier</dt><dd id="order-supplier">Demo supplier BWC (fictional)</dd></div><div><dt>Delivery point</dt><dd id="order-location">Location 1 · Demo provider 1</dd></div></dl>
+  <form id="purchase-form" novalidate><div class="quantity-row"><div class="quantity-label"><label for="quantity">Order quantity</label><p id="quantity-help">Suggested demo quantity: 12 units.</p></div><div class="quantity-input"><input id="quantity" name="quantity" type="number" min="1" max="9999" step="1" inputmode="numeric" value="12" aria-describedby="quantity-help quantity-error" required><span>units</span></div></div><p class="form-error" id="quantity-error" role="alert" hidden></p><div class="actions"><button class="action" id="create-order" type="submit">Create purchase order</button><button class="action" id="approve-order" type="button" disabled>Approve order</button><button class="action" id="receive-order" type="button" disabled>Receive order</button></div></form>
+  <p class="workflow-note">Simulated actions · Full receipt only · One order per product/location until reset</p>
+  <div class="notice" id="workflow-notice" role="status" aria-live="polite" aria-atomic="true"><span class="notice-symbol" id="notice-symbol" aria-hidden="true">i</span><div><strong id="notice-title">Ready to begin</strong><p id="notice-body">Each product and location has its own inventory and order.</p></div></div>
 </div></section>
 </div>
 <div class="secondary-grid">
-<section class="card" aria-labelledby="activity-heading"><div class="card-head"><h2 id="activity-heading">Activity history</h2><span class="micro">Simulated audit trail</span></div><ol class="activity-list" id="activity-list"></ol></section>
-<section class="card" id="purchasing-model" aria-labelledby="model-heading"><div class="card-head"><h2 id="model-heading">One view. The right buyer.</h2><span class="micro">Proposed model</span></div><div class="model-body"><p class="model-intro">Shared visibility connects purchasing. Responsibility follows the product and the person's needs.</p>
-  <div class="route-row"><span class="route-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-6 9 6M5 10h14M6 11v8m6-8v8m6-8v8M3 21h18"/></svg></span><div><strong>National pooled purchasing</strong><span class="mini-badge">This workflow</span><p>Standardized products, aggregated nationally.</p></div></div>
-  <div class="route-row"><span class="route-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7V3m0 4L5 12m7-5 7 5M5 15v6m14-6v6"/><circle cx="12" cy="7" r="3"/><circle cx="5" cy="14" r="3"/><circle cx="19" cy="14" r="3"/></svg></span><div><strong>Regionally coordinated purchasing</strong><p>Regional teams negotiate and purchase configurable and customized products.</p></div></div>
-  <div class="route-row"><span class="route-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7v5c0 5 9 9 9 9s9-4 9-9V7l-9-4Z"/><path d="M12 8v5m0 3v.5"/></svg></span><div><strong>Provider-led exceptions</strong><p>Individual suitability, compatibility, urgency, or access needs, with regional oversight.</p></div></div>
-  <details class="catalogue"><summary>View all seven product categories</summary><ul><li><span>Basic manual wheelchair</span><span>National</span></li><li><span>Pressure-relief cushion</span><span>National</span></li><li><span>Transfer/bathing aid</span><span>National</span></li><li><span>Complex rehabilitation wheelchair</span><span>Regional</span></li><li><span>Lower-limb prosthetic system</span><span>Regional</span></li><li><span>Upper-limb myoelectric system</span><span>Regional</span></li><li><span>Modular orthosis</span><span>Regional</span></li></ul><p class="reference-label">Read-only category and route reference from the supplied case handoff. Exceptions may apply across all seven categories.</p></details>
-</div></section>
+<section class="card" aria-labelledby="activity-heading"><div class="card-head"><h2 id="activity-heading">Activity history</h2><span class="micro" id="activity-context">BWC · Location 1</span></div><ol class="activity-list" id="activity-list"></ol></section>
+<section class="card" id="case-reference" aria-labelledby="reference-heading"><div class="card-head"><h2 id="reference-heading">Case reference · Exhibit 2</h2><span class="badge badge-neutral">Illustrative · Read only</span></div><div class="reference-body"><p class="reference-product" id="reference-product">Basic manual wheelchair</p><dl class="reference-grid"><div><dt>National annual volume</dt><dd id="ref-volume">18,000 units / year</dd></div><div><dt>Reimbursement ceiling / unit</dt><dd id="ref-ceiling">UAH 22,000</dd></div><div><dt>Estimated provision cost / unit</dt><dd id="ref-cost">UAH 20,500</dd></div><div><dt>Import exposure</dt><dd id="ref-imports">55%</dd></div><div><dt>Qualified suppliers</dt><dd id="ref-suppliers">24</dd></div><div><dt>Customization</dt><dd id="ref-customization">Low</dd></div><div><dt>User / safety risk</dt><dd id="ref-risk">Medium</dd></div></dl><p class="reference-note">Source: supplied case handoff, Exhibit 2 (illustrative data). Provision cost includes more than equipment and is not a purchase-order price. A reimbursement ceiling is not an actual payment. Government budget: not supplied.</p></div></section>
 </div>
-<footer><p>Case competition prototype · All operating records are fictional. Progress stays in this browser on this device; other visitors have their own demo. Inventory receipt does not confirm fitting or usable-device handover.</p><span class="version">R4U demo · v1.0</span></footer>
+<details class="card model-section" id="purchasing-model"><summary>Purchasing model and demonstration assumptions</summary><div class="model-content"><div><h3>National visibility, appropriate purchasing ownership</h3><p>The ministry oversees the proposed model. Standardized products use national pooled purchasing. Regional teams negotiate and purchase configurable and customized products.</p><ul><li><strong>National:</strong> basic manual wheelchairs, pressure-relief cushions, transfer/bathing aids.</li><li><strong>Regional:</strong> complex rehabilitation wheelchairs, lower-limb prosthetic systems, upper-limb myoelectric systems, modular orthoses.</li><li><strong>Provider-led exceptions:</strong> clinical suitability, compatibility, urgency, or access needs, with regional oversight, across all categories.</li></ul></div><div><h3>How to interpret the numbers</h3><p>All stock, reorder levels, suppliers, orders, and location demand are fictional. Location 1, 2, and 3 are generic demonstration locations.</p><p>Synthetic annual demand is rounded from 1.2%, 0.8%, and 0.4% of each category's illustrative national annual volume, respectively. These are arbitrary sample sizes for the demo, not regional demand estimates or a proposed allocation.</p><p>Receiving supply changes inventory only. It does not complete referrals, configuration, fitting, training, or usable-device handover. No clinical mobility classification has been assumed.</p></div></div></details>
+<footer><p>Case competition prototype · Synthetic operating data is separate from read-only case reference figures. Progress stays in this browser on this device. Other visitors have independent demos. This is a simulated ministry view with no live government integration.</p><span class="version">R4U dashboard · v2.0</span></footer>
 </main></div></div>
-<dialog id="reset-dialog" aria-labelledby="reset-heading" aria-describedby="reset-description"><h2 id="reset-heading">Start a fresh demo?</h2><p id="reset-description">This restores inventory to 3 units and clears this demo's purchase order and activity history on this browser. Other browser data is unaffected.</p><div class="dialog-actions"><button class="reset" id="cancel-reset" type="button" autofocus>Keep progress</button><button class="reset-confirm" id="confirm-reset" type="button">Reset Demo</button></div></dialog>
-<noscript><p style="padding:20px">Enable JavaScript to use this interactive demo.</p></noscript>
+<dialog id="reset-dialog" aria-labelledby="reset-heading" aria-describedby="reset-description"><h2 id="reset-heading">Reset the whole dashboard?</h2><p id="reset-description">This restores the synthetic starting inventory and clears purchase orders for all seven equipment types across Locations 1, 2, and 3 in this browser. Case reference data and other browser data are unaffected.</p><div class="dialog-actions"><button class="reset" id="cancel-reset" type="button" autofocus>Keep progress</button><button class="reset-confirm" id="confirm-reset" type="button">Reset Demo</button></div></dialog>
+<noscript><p style="padding:20px">Enable JavaScript to use this interactive dashboard.</p></noscript>
+
 <script>
 (() => {
   'use strict';
-  const KEY = 'r4u-procurement-demo-v1', BASE_STOCK = 3, REORDER_LEVEL = 10, ORDER_ID = 'PO-DEMO-001';
-  const byId = id => document.getElementById(id), now = () => new Date().toISOString();
-  const fresh = () => ({ version: 1, startedAt: now(), order: null });
-  let memoryState = fresh(), storageAvailable = true, recoveryMessage = '', busy = false;
-  const isDate = value => typeof value === 'string' && Number.isFinite(Date.parse(value));
-  function valid(state) {
-    if (!state || state.version !== 1 || !isDate(state.startedAt)) return false;
-    if (state.order === null) return true;
-    const o = state.order;
-    if (!o || o.id !== ORDER_ID || o.itemId !== 'BWC-001' || !Number.isInteger(o.quantity) || o.quantity < 1 || o.quantity > 999 || !['PENDING','APPROVED','RECEIVED'].includes(o.status) || !isDate(o.createdAt)) return false;
-    if (o.status === 'PENDING') return o.approvedAt === null && o.receivedAt === null;
-    if (!isDate(o.approvedAt)) return false;
-    return o.status === 'APPROVED' ? o.receivedAt === null : isDate(o.receivedAt);
+  const KEY='r4u-procurement-demo-v2', LEGACY_KEY='r4u-procurement-demo-v1';
+  const LOCATIONS=[{id:'1',name:'Location 1'},{id:'2',name:'Location 2'},{id:'3',name:'Location 3'}];
+  // Exhibit 2 values are read-only illustrative case inputs, never transaction prices.
+  const PRODUCTS=[
+    {id:'BWC',name:'Basic manual wheelchair',route:'National',volume:18000,ceiling:22000,cost:20500,imports:55,customization:'Low',risk:'Medium',suppliers:24,stock:[3,18,7],trigger:[10,12,8],quantity:[12,12,10],demand:[216,144,72],icon:'wheelchair'},
+    {id:'CRW',name:'Complex rehabilitation wheelchair',route:'Regional',volume:2100,ceiling:185000,cost:214000,imports:85,customization:'High',risk:'High',suppliers:7,stock:[1,3,0],trigger:[3,3,2],quantity:[3,3,2],demand:[25,17,8],icon:'wheelchair'},
+    {id:'LLP',name:'Lower-limb prosthetic system',route:'Regional',volume:7500,ceiling:480000,cost:515000,imports:80,customization:'High',risk:'High',suppliers:12,stock:[2,8,1],trigger:[8,6,4],quantity:[8,6,4],demand:[90,60,30],icon:'prosthetic'},
+    {id:'ULM',name:'Upper-limb myoelectric system',route:'Regional',volume:650,ceiling:1650000,cost:1920000,imports:95,customization:'High',risk:'High',suppliers:4,stock:[0,1,0],trigger:[2,1,1],quantity:[2,1,1],demand:[8,5,3],icon:'hand'},
+    {id:'MOR',name:'Modular orthosis',route:'Regional',volume:14000,ceiling:36000,cost:34500,imports:45,customization:'Medium',risk:'Medium',suppliers:18,stock:[12,20,5],trigger:[16,14,8],quantity:[20,16,10],demand:[168,112,56],icon:'orthosis'},
+    {id:'PRC',name:'Pressure-relief cushion',route:'National',volume:25000,ceiling:8500,cost:7800,imports:70,customization:'Low',risk:'Medium',suppliers:31,stock:[6,28,4],trigger:[20,18,12],quantity:[24,20,15],demand:[300,200,100],icon:'cushion'},
+    {id:'TBA',name:'Transfer/bathing aid',route:'National',volume:42000,ceiling:3600,cost:3050,imports:30,customization:'Low',risk:'Low',suppliers:46,stock:[15,42,9],trigger:[30,28,18],quantity:[36,30,20],demand:[504,336,168],icon:'aid'}
+  ];
+  const ICONS={
+    wheelchair:'<circle cx="77" cy="106" r="32"/><circle cx="158" cy="129" r="10"/><path d="m77 106 25-44h35l21 57h20M102 62l-3-39H83M102 62h35v17h-43M135 47h-28"/>',
+    prosthetic:'<path d="m91 19 37 8-11 38-13 10-1 28 26 18h30v17H91l-17-18 8-47-5-17 14-37Z"/><path d="m82 73 35-8M86 89h19m-4 15-14 17m16 0 4 17"/>',
+    hand:'<path d="M87 139v-29L69 78c-6-11 4-17 11-8l11 14V35c0-10 13-10 13 0v34-47c0-10 13-10 13 0v47-41c0-10 13-10 13 0v43-30c0-10 13-10 13 0v48c0 20-9 23-10 35v15H87Z"/><path d="M89 123h43m-29-34h21"/>',
+    orthosis:'<path d="M83 18h47l-12 67 7 32 35 9v13H91l-21-27 12-38 1-56Z"/><path d="M78 49h46M73 89h47M84 117h41m-25-99-7 65 7 30"/>',
+    cushion:'<path d="m40 75 67-30 72 28v45l-68 25-71-27V75Z"/><path d="m40 75 71 27 68-29m-68 29v41M60 68l69 27M80 58l70 28M62 83l64-28M86 93l65-28"/>',
+    aid:'<path d="M67 73h88v17H67V73Zm10 17-15 48m83-48 15 48M77 72V31h66v41M87 44h46m-46 13h46M57 138h17m77 0h18"/>'
+  };
+  const byId=id=>document.getElementById(id), now=()=>new Date().toISOString(), fmt=n=>Number(n).toLocaleString('en-CA');
+  const money=n=>'UAH '+fmt(n), keyFor=(p,l)=>p+':'+l;
+  const productFor=id=>PRODUCTS.find(p=>p.id===id), locationFor=id=>LOCATIONS.find(l=>l.id===id);
+  const defaultSelection=()=>({productId:'BWC',locationId:'1'});
+  const fresh=()=>({version:2,startedAt:now(),selection:defaultSelection(),orders:{}});
+  let memoryState=fresh(), storageAvailable=true, recoveryMessage='', busy=false, selection=defaultSelection();
+  const isDate=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
+  function validOrder(o,pid,lid) {
+    if(!o||o.productId!==pid||o.locationId!==lid||o.id!=='PO-'+pid+'-L'+lid+'-001'||!Number.isInteger(o.quantity)||o.quantity<1||o.quantity>9999||!['PENDING','APPROVED','RECEIVED'].includes(o.status)||!isDate(o.createdAt))return false;
+    if(o.status==='PENDING')return o.approvedAt===null&&o.receivedAt===null;
+    if(!isDate(o.approvedAt))return false;
+    return o.status==='APPROVED'?o.receivedAt===null:isDate(o.receivedAt);
   }
-  function save(next) {
-    memoryState = next;
-    try { localStorage.setItem(KEY, JSON.stringify(next)); storageAvailable = true; }
-    catch (_) { storageAvailable = false; }
+  function valid(s) {
+    if(!s||s.version!==2||!isDate(s.startedAt)||!s.selection||!productFor(s.selection.productId)||!locationFor(s.selection.locationId)||!s.orders||typeof s.orders!=='object'||Array.isArray(s.orders))return false;
+    return Object.entries(s.orders).every(([key,o])=>{const [pid,lid,...rest]=key.split(':');return !rest.length&&productFor(pid)&&locationFor(lid)&&validOrder(o,pid,lid);});
+  }
+  function save(s) {memoryState=s;try{localStorage.setItem(KEY,JSON.stringify(s));storageAvailable=true;}catch(_){storageAvailable=false;}}
+  function migrateLegacy() {
+    const s=fresh();
+    try {
+      const legacy=JSON.parse(localStorage.getItem(LEGACY_KEY)||'null'),o=legacy?.order;
+      if(legacy?.version===1&&isDate(legacy.startedAt)&&o&&o.id==='PO-DEMO-001'&&o.itemId==='BWC-001') {
+        const migrated={...o,id:'PO-BWC-L1-001',productId:'BWC',locationId:'1'};delete migrated.itemId;
+        if(validOrder(migrated,'BWC','1')){s.startedAt=legacy.startedAt;s.orders['BWC:1']=migrated;recoveryMessage='Your original wheelchair order has been preserved under Basic manual wheelchair · Location 1.';}
+      }
+    }catch(_){}
+    return s;
   }
   function load() {
-    if (!storageAvailable) return memoryState;
-    let raw;
-    try { raw = localStorage.getItem(KEY); }
-    catch (_) { storageAvailable = false; return memoryState; }
-    if (raw === null) { memoryState = fresh(); save(memoryState); return memoryState; }
-    try {
-      const candidate = JSON.parse(raw);
-      if (!valid(candidate)) throw new Error('Invalid demo state');
-      memoryState = candidate; return candidate;
-    } catch (_) {
-      recoveryMessage = 'Saved demo data could not be read. A fresh demo has been restored.';
-      const next = fresh(); save(next); return next;
-    }
+    if(!storageAvailable)return memoryState;
+    let raw;try{raw=localStorage.getItem(KEY);}catch(_){storageAvailable=false;return memoryState;}
+    if(raw===null){const s=migrateLegacy();save(s);return s;}
+    try{const s=JSON.parse(raw);if(!valid(s))throw Error('invalid');memoryState=s;return s;}
+    catch(_){recoveryMessage='Saved dashboard data could not be read. A fresh demonstration has been restored.';const s=fresh();save(s);return s;}
   }
-  // Inventory is a projection of one receipt, never a separately incremented counter.
-  // Replaying receipt, refreshing, or receiving the same order in two tabs cannot add twice.
-  const stockFor = state => BASE_STOCK + (state.order?.status === 'RECEIVED' ? state.order.quantity : 0);
-  const timeLabel = value => new Date(value).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
-  function eventRow(title, detail, timestamp, complete) {
-    const li = document.createElement('li'), icon = document.createElement('span'), text = document.createElement('div');
-    icon.className = 'event-icon' + (complete ? ' complete' : ''); icon.textContent = complete ? '✓' : '•'; icon.setAttribute('aria-hidden','true');
-    const heading = document.createElement('div'); heading.className = 'event-title'; heading.textContent = title;
-    const description = document.createElement('div'); description.className = 'event-detail'; description.textContent = detail;
-    text.append(heading, description);
-    const date = document.createElement('time'); date.className = 'event-time'; date.dateTime = timestamp; date.textContent = timeLabel(timestamp); date.title = new Date(timestamp).toLocaleString();
-    li.append(icon, text, date); return li;
+  const stockFor=(s,p,l)=>p.stock[Number(l.id)-1]+(s.orders[keyFor(p.id,l.id)]?.status==='RECEIVED'?s.orders[keyFor(p.id,l.id)].quantity:0);
+  const ownerFor=(p,l)=>p.route==='National'?'Demo national purchasing team':l.name+' regional purchasing team';
+  function eventRow(title,detail,timestamp,complete) {
+    const li=document.createElement('li'),icon=document.createElement('span'),text=document.createElement('div'),heading=document.createElement('div'),description=document.createElement('div'),date=document.createElement('time');
+    icon.className='event-icon'+(complete?' complete':'');icon.textContent=complete?'✓':'•';icon.setAttribute('aria-hidden','true');
+    heading.className='event-title';heading.textContent=title;description.className='event-detail';description.textContent=detail;text.append(heading,description);
+    date.className='event-time';date.dateTime=timestamp;date.textContent=new Date(timestamp).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});date.title=new Date(timestamp).toLocaleString();li.append(icon,text,date);return li;
   }
-  function render(state) {
-    const o = state.order, stage = !o ? 0 : o.status === 'PENDING' ? 1 : o.status === 'APPROVED' ? 2 : 3;
-    const stock = stockFor(state), low = stock < REORDER_LEVEL;
-    byId('metric-stock').textContent = stock; byId('stock-count').textContent = stock;
-    byId('metric-stock-note').textContent = low ? 'Below reorder level' : 'At or above reorder level';
-    byId('metric-stock-note').className = 'metric-foot' + (low ? ' warning' : '');
-    byId('stock-badge').textContent = low ? 'Low stock' : 'Stock replenished'; byId('stock-badge').className = 'badge ' + (low ? 'badge-low' : 'badge-good');
-    byId('stock-fill').style.width = Math.min(stock / REORDER_LEVEL * 100,100) + '%'; byId('stock-fill').style.backgroundColor = low ? '#d18a30' : '#3b8059';
-    byId('stock-percent').textContent = Math.round(stock / REORDER_LEVEL * 100) + '%'; byId('stock-caption').textContent = stock + ' units · reorder level ' + REORDER_LEVEL;
-    byId('metric-incoming').textContent = stage === 2 ? o.quantity : 0;
-    byId('metric-incoming-note').textContent = ['No approved purchase order','Purchase order awaiting approval','Ready for full receipt','Order received into inventory'][stage];
-    byId('order-badge').textContent = ['Not created','Pending approval','Approved','Received'][stage]; byId('order-badge').className = 'badge ' + (stage === 3 ? 'badge-good' : stage === 1 ? 'badge-low' : 'badge-neutral');
-    byId('order-id').textContent = o ? o.id : 'Assigned on creation'; byId('quantity').disabled = stage !== 0;
-    if (o) byId('quantity').value = o.quantity; else if (!byId('quantity').matches(':focus')) byId('quantity').value = 12;
-    byId('quantity-help').textContent = stage === 0 ? 'Recommended: 12 units. Whole units only.' : 'Quantity locked when the order was created.';
-    ['create','approve','receive'].forEach((name,i) => {
-      const step = byId('step-' + name); step.className = 'step' + (stage > i ? ' done' : stage === i ? ' active' : '');
-      if (stage === i) step.setAttribute('aria-current','step'); else step.removeAttribute('aria-current');
-      byId('step-' + name + '-num').textContent = stage > i ? '✓' : i + 1;
-      const button = byId(name + '-order'); button.disabled = stage !== i; button.className = 'action' + (stage > i ? ' completed' : '');
-    });
-    byId('create-order').textContent = stage > 0 ? 'Order created' : 'Create purchase order'; byId('approve-order').textContent = stage > 1 ? 'Order approved' : 'Approve order'; byId('receive-order').textContent = stage > 2 ? 'Order received' : 'Receive order';
-    byId('stage-heading').textContent = ['Replenish essential inventory',"Ready for the buyer's approval",'Approved and ready to receive','Purchase order complete'][stage];
-    byId('stage-description').textContent = [
-      'Start a national purchase order for this standardized product. Approval is required before receipt.',
-      'The simulated national buyer can now approve this order. Inventory remains unchanged.',
-      "Confirm the full delivery to update the receiving location's inventory.",
-      'The full order has been received. This purchase order cannot be received again.'
-    ][stage];
-    byId('notice-title').textContent = ['Ready to begin','Purchase order created','Approval recorded','Receipt recorded exactly once'][stage];
-    byId('notice-body').textContent = [
-      'Creating and approving an order will not change stock. Inventory updates when you receive it.',
-      o ? o.quantity + ' units requested. Stock remains at ' + BASE_STOCK + ' units until receipt.' : '',
-      o ? o.quantity + ' approved units are awaiting receipt. Stock is still ' + BASE_STOCK + ' units.' : '',
-      o ? BASE_STOCK + ' starting units + ' + o.quantity + ' received = ' + stock + ' units in stock. Refresh safely or reset to try again.' : ''
-    ][stage];
-    byId('workflow-notice').className = 'notice' + (stage === 3 ? ' success' : ''); byId('notice-symbol').textContent = stage === 3 ? '✓' : 'i';
-    byId('stock-callout').textContent = stage === 3
-      ? (low ? 'Receipt confirmed. Stock remains below the reorder level because a small quantity was ordered. Reset to try a larger order.' : 'Supply replenished. Receipt is recorded; fitting and usable-device handover are separate service steps.')
-      : stage > 0 ? 'An order is in progress. Inventory will update after approval and receipt.' : 'Stock is below the reorder level. Create a purchase order to replenish supply.';
-    byId('stock-callout').style.borderColor = stage === 3 && !low ? '#3b8059' : '#d49b43'; byId('stock-callout').style.background = stage === 3 && !low ? '#edf7ef' : '#fff8eb'; byId('stock-callout').style.color = stage === 3 && !low ? '#28553c' : '#75501a';
-    const events = [eventRow('Low stock identified','Inventory demo · 3 units on hand; reorder level 10',state.startedAt,false)];
-    if (o) events.push(eventRow('Purchase order created','Simulated requester · ' + o.id + ' · ' + o.quantity + ' units',o.createdAt,true));
-    if (stage > 1) events.push(eventRow('Purchase order approved','Simulated national buyer · Full order approved',o.approvedAt,true));
-    if (stage > 2) events.push(eventRow('Inventory received','Simulated receiving provider · ' + o.quantity + ' units added once',o.receivedAt,true));
-    byId('activity-list').replaceChildren(...events);
-    const alert = byId('storage-alert'); alert.hidden = storageAvailable && !recoveryMessage;
-    alert.textContent = storageAvailable ? recoveryMessage : 'Browser storage is unavailable. The workflow works in this tab, but progress may be lost on refresh. Use a browser with local storage enabled for the presentation.';
-    byId('storage-label').textContent = storageAvailable ? 'Saved on this device' : 'Progress in this tab only';
+  function selectView(productId,locationId) {
+    if(!productFor(productId)||!locationFor(locationId))return;
+    selection={productId,locationId};const s=load();s.selection={...selection};save(s);clearError();byId('quantity').value=productFor(productId).quantity[Number(locationId)-1];render(s);
   }
-  function clearError() { byId('quantity-error').hidden = true; byId('quantity').removeAttribute('aria-invalid'); }
+  function renderLocations(s,p) {
+    const cards=LOCATIONS.map(l=>{
+      const i=Number(l.id)-1,stock=stockFor(s,p,l),low=stock<p.trigger[i],o=s.orders[keyFor(p.id,l.id)];
+      const button=document.createElement('button');button.type='button';button.className='location-card'+(selection.locationId===l.id?' selected':'');button.setAttribute('aria-pressed',String(selection.locationId===l.id));
+      button.innerHTML='<span class="location-card-head"><strong>'+l.name+'</strong><span class="badge '+(low?'badge-low':'badge-good')+'">'+(low?'Low stock':'At target')+'</span></span><span class="location-card-number">'+fmt(stock)+'<small> units on hand</small></span><span class="location-bar" aria-hidden="true"><span style="width:'+Math.min(stock/p.trigger[i]*100,100)+'%;background:'+(low?'#d18a30':'#3b8059')+'"></span></span><span class="location-card-facts"><span>Reorder level <strong>'+fmt(p.trigger[i])+'</strong></span><span>Annual demand <strong>'+fmt(p.demand[i])+'</strong></span></span><span class="location-card-status">'+(!o?'No purchase order':o.status==='PENDING'?'Order awaiting approval':o.status==='APPROVED'?'Approved · '+fmt(o.quantity)+' units incoming':'Order received')+'</span>';
+      button.addEventListener('click',()=>selectView(p.id,l.id));return button;
+    });byId('location-cards').replaceChildren(...cards);
+  }
+  function render(s) {
+    const p=productFor(selection.productId),l=locationFor(selection.locationId),i=Number(l.id)-1,o=s.orders[keyFor(p.id,l.id)];
+    const stage=!o?0:o.status==='PENDING'?1:o.status==='APPROVED'?2:3,base=p.stock[i],stock=stockFor(s,p,l),trigger=p.trigger[i],low=stock<trigger;
+    const lowPositions=PRODUCTS.reduce((sum,prod)=>sum+LOCATIONS.filter(loc=>stockFor(s,prod,loc)<prod.trigger[Number(loc.id)-1]).length,0);
+    byId('product-select').value=p.id;byId('low-positions').textContent=lowPositions;byId('open-orders').textContent=Object.values(s.orders).filter(order=>order.status!=='RECEIVED').length;
+    LOCATIONS.forEach(loc=>byId('location-'+loc.id).setAttribute('aria-pressed',String(loc.id===l.id)));
+    byId('selection-title').textContent=p.name+' · '+l.name;byId('route-badge').textContent=p.route+' purchasing';byId('selection-owner').textContent='Purchasing owner: '+ownerFor(p,l)+'. Ministry view provides oversight.';
+    byId('metric-stock').textContent=fmt(stock);byId('metric-reorder').textContent=fmt(trigger);byId('metric-demand').textContent=fmt(p.demand[i]);byId('metric-incoming').textContent=stage===2?fmt(o.quantity):'0';
+    byId('metric-stock-note').textContent=low?fmt(trigger-stock)+' units below reorder level':'At or above reorder level';byId('metric-stock-note').className='metric-foot'+(low?' warning':'');
+    byId('metric-incoming-note').textContent=['No approved order','Purchase order awaiting approval','Approved · ready for receipt','Order received into inventory'][stage];
+    byId('location-product-label').textContent=p.name;renderLocations(s,p);
+    byId('stock-badge').textContent=low?'Low stock':'At or above target';byId('stock-badge').className='badge '+(low?'badge-low':'badge-good');
+    byId('item-name').textContent=p.name;byId('item-code').textContent=p.id+'-001 · Fictional demonstration supply unit';byId('item-location').textContent=l.name;byId('item-route').textContent=p.route==='National'?'National pooled purchasing':'Regionally coordinated';byId('item-owner').textContent=p.route==='National'?'Simulated national buyer':l.name+' regional buyer';
+    byId('product-type').textContent=p.route==='National'?'STANDARDIZED PRODUCT':'CONFIGURABLE / CUSTOMIZED';
+    byId('equipment-icon').innerHTML=ICONS[p.icon];byId('stock-count').textContent=fmt(stock);byId('stock-fill').style.width=Math.min(stock/trigger*100,100)+'%';byId('stock-fill').style.background=low?'#d18a30':'#3b8059';byId('stock-caption').textContent=fmt(stock)+' units · reorder level '+fmt(trigger);byId('stock-percent').textContent=Math.round(stock/trigger*100)+'%';
+    byId('stock-callout').textContent=p.route==='Regional'?'Demonstration supply units only. Individual clinical configuration, compatibility, fitting, and training remain provider responsibilities.':low?'Stock is below the reorder level. Create a purchase order for this location.':'Stock is at or above the reorder level. A demonstration order can still be created.';
+    byId('order-context').textContent=l.name+' · '+p.route+' buyer';byId('order-badge').textContent=['Not created','Pending approval','Approved','Received'][stage];byId('order-badge').className='badge '+(stage===3?'badge-good':stage===1?'badge-low':'badge-neutral');
+    byId('order-id').textContent=o?o.id:'Assigned on creation';byId('order-owner').textContent=ownerFor(p,l);byId('order-supplier').textContent='Demo supplier '+p.id+' (fictional)';byId('order-location').textContent=l.name+' · Demo provider '+l.id;
+    byId('quantity').disabled=stage!==0;if(o)byId('quantity').value=o.quantity;else if(!byId('quantity').matches(':focus'))byId('quantity').value=p.quantity[i];
+    byId('quantity-help').textContent=stage===0?'Suggested demo quantity: '+p.quantity[i]+' units.':'Quantity locked when this order was created.';
+    ['create','approve','receive'].forEach((name,index)=>{const step=byId('step-'+name);step.className='step'+(stage>index?' done':stage===index?' active':'');if(stage===index)step.setAttribute('aria-current','step');else step.removeAttribute('aria-current');byId('step-'+name+'-num').textContent=stage>index?'✓':index+1;const button=byId(name+'-order');button.disabled=stage!==index;button.className='action'+(stage>index?' completed':'');});
+    byId('create-order').textContent=stage>0?'Order created':'Create purchase order';byId('approve-order').textContent=stage>1?'Order approved':'Approve order';byId('receive-order').textContent=stage>2?'Order received':'Receive order';
+    byId('stage-heading').textContent=['Create a replenishment order','Ready for buyer approval','Approved and ready to receive','Purchase order complete'][stage];
+    byId('stage-description').textContent=[p.route==='National'?'The national team purchases this standardized product for the selected location.':'The selected location\'s regional team negotiates and purchases. The ministry monitors progress.',ownerFor(p,l)+' can approve this purchase. Inventory is unchanged.','Confirm full delivery to '+l.name+'. Inventory updates only for this product at this location.','This order is received and cannot be received again. Select another product or location to explore.'][stage];
+    byId('notice-title').textContent=['Ready to begin','Purchase order created','Approval recorded','Receipt recorded exactly once'][stage];
+    byId('notice-body').textContent=[
+      'This order applies to '+p.name+' at '+l.name+'. Each product and location has its own stock and order.',
+      o?fmt(o.quantity)+' units requested. Stock remains '+fmt(base)+' until receipt.':'',
+      o?fmt(o.quantity)+' approved units incoming. Stock is still '+fmt(base)+'.':'',
+      o?fmt(base)+' starting units + '+fmt(o.quantity)+' received = '+fmt(stock)+' units at '+l.name+'. Other inventories are unchanged.':''
+    ][stage];byId('workflow-notice').className='notice'+(stage===3?' success':'');byId('notice-symbol').textContent=stage===3?'✓':'i';
+    const events=[eventRow('Demonstration inventory loaded',l.name+' · '+fmt(base)+' units; reorder level '+fmt(trigger),s.startedAt,false)];
+    if(o)events.push(eventRow('Purchase order created','Simulated requester · '+o.id+' · '+fmt(o.quantity)+' units',o.createdAt,true));
+    if(stage>1)events.push(eventRow('Purchase order approved',ownerFor(p,l)+' · Simulated approval',o.approvedAt,true));
+    if(stage>2)events.push(eventRow('Inventory received',l.name+' · '+fmt(o.quantity)+' supply units received once',o.receivedAt,true));
+    byId('activity-context').textContent=p.id+' · '+l.name;byId('activity-list').replaceChildren(...events);
+    byId('reference-product').textContent=p.name;byId('ref-volume').textContent=fmt(p.volume)+' units / year';byId('ref-ceiling').textContent=money(p.ceiling);byId('ref-cost').textContent=money(p.cost);byId('ref-imports').textContent=p.imports+'%';byId('ref-suppliers').textContent=p.suppliers;byId('ref-customization').textContent=p.customization;byId('ref-risk').textContent=p.risk;
+    const alert=byId('storage-alert');alert.hidden=storageAvailable&&!recoveryMessage;alert.textContent=storageAvailable?recoveryMessage:'Browser storage is unavailable. Progress works in this tab but may be lost on refresh.';byId('storage-label').textContent=storageAvailable?'Saved on this device':'Progress in this tab only';
+  }
+  function clearError(){byId('quantity-error').hidden=true;byId('quantity').removeAttribute('aria-invalid');}
   function transition(action) {
-    if (busy) return; busy = true;
+    if(busy)return;busy=true;
     try {
-      // Re-read persisted status before acting, including from a stale tab.
-      const state = load(), o = state.order; let changed = false;
-      if (action === 'create' && !o) {
-        const raw = byId('quantity').value.trim(), quantity = Number(raw);
-        if (!raw || !Number.isInteger(quantity) || quantity < 1 || quantity > 999) {
-          byId('quantity-error').textContent = 'Enter a whole number from 1 to 999.'; byId('quantity-error').hidden = false; byId('quantity').setAttribute('aria-invalid','true'); byId('quantity').focus(); return;
-        }
-        state.order = { id:ORDER_ID, itemId:'BWC-001', quantity, status:'PENDING', createdAt:now(), approvedAt:null, receivedAt:null }; changed = true;
-      } else if (action === 'approve' && o?.status === 'PENDING') {
-        o.status = 'APPROVED'; o.approvedAt = now(); changed = true;
-      } else if (action === 'receive' && o?.status === 'APPROVED') {
-        o.status = 'RECEIVED'; o.receivedAt = now(); changed = true;
-      }
-      clearError(); if (changed) save(state); render(state);
-      if (changed) (action === 'create' ? byId('approve-order') : action === 'approve' ? byId('receive-order') : byId('reset-demo')).focus({ preventScroll:true });
-    } finally { busy = false; }
+      // Act on the product/location visibly selected in this tab, even if another tab changed its view.
+      const target={...selection},s=load(),key=keyFor(target.productId,target.locationId),o=s.orders[key];let changed=false;
+      if(action==='create'&&!o){const raw=byId('quantity').value.trim(),quantity=Number(raw);if(!raw||!Number.isInteger(quantity)||quantity<1||quantity>9999){byId('quantity-error').textContent='Enter a whole number from 1 to 9,999.';byId('quantity-error').hidden=false;byId('quantity').setAttribute('aria-invalid','true');byId('quantity').focus();return;}s.orders[key]={id:'PO-'+target.productId+'-L'+target.locationId+'-001',...target,quantity,status:'PENDING',createdAt:now(),approvedAt:null,receivedAt:null};changed=true;}
+      else if(action==='approve'&&o?.status==='PENDING'){o.status='APPROVED';o.approvedAt=now();changed=true;}
+      else if(action==='receive'&&o?.status==='APPROVED'){o.status='RECEIVED';o.receivedAt=now();changed=true;}
+      clearError();if(changed){s.selection={...target};save(s);}render(s);
+      if(changed)(action==='create'?byId('approve-order'):action==='approve'?byId('receive-order'):byId('product-select')).focus({preventScroll:true});
+    }finally{busy=false;}
   }
-  byId('purchase-form').addEventListener('submit',event => { event.preventDefault(); transition('create'); });
-  byId('approve-order').addEventListener('click',() => transition('approve')); byId('receive-order').addEventListener('click',() => transition('receive')); byId('quantity').addEventListener('input',clearError);
-  byId('reset-demo').addEventListener('click',() => byId('reset-dialog').showModal()); byId('cancel-reset').addEventListener('click',() => byId('reset-dialog').close());
-  byId('confirm-reset').addEventListener('click',() => { recoveryMessage = ''; clearError(); save(fresh()); byId('quantity').value = 12; render(memoryState); byId('reset-dialog').close(); byId('create-order').focus({ preventScroll:true }); });
-  window.addEventListener('storage',event => { if (event.key === KEY || event.key === null) { clearError(); render(load()); } });
-  render(load());
+  byId('product-select').replaceChildren(...PRODUCTS.map(p=>{const option=document.createElement('option');option.value=p.id;option.textContent=p.name;return option;}));
+  byId('product-select').addEventListener('change',event=>selectView(event.target.value,selection.locationId));
+  LOCATIONS.forEach(l=>byId('location-'+l.id).addEventListener('click',()=>selectView(selection.productId,l.id)));
+  byId('purchase-form').addEventListener('submit',event=>{event.preventDefault();transition('create');});byId('approve-order').addEventListener('click',()=>transition('approve'));byId('receive-order').addEventListener('click',()=>transition('receive'));byId('quantity').addEventListener('input',clearError);
+  byId('reset-demo').addEventListener('click',()=>byId('reset-dialog').showModal());byId('cancel-reset').addEventListener('click',()=>byId('reset-dialog').close());
+  byId('confirm-reset').addEventListener('click',()=>{recoveryMessage='';selection=defaultSelection();const s=fresh();save(s);clearError();byId('quantity').value=12;render(s);byId('reset-dialog').close();byId('product-select').focus({preventScroll:true});});
+  window.addEventListener('storage',event=>{if(event.key===KEY||event.key===null){clearError();render(load());}});
+  const initial=load();selection={...initial.selection};render(initial);
 })();
+
 </script>
 </body>
 </html>
